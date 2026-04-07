@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة حصص النشاط - الصفوف الأولية (3 حصص) - 1447هـ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #16a085; /* تغيير اللون لتمييز الصفوف الأولية */
+            --primary-dark: #0e6655;
+            --secondary: #2c3e50;
+            --accent-yellow: #f1c40f;
+            --accent-green: #2ecc71;
+            --bg-light: #f8f9fa;
+            --border: #000000;
+            --text-main: #000000;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #e8f6f3;
+            padding: 10px;
+            direction: rtl;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 98%;
+            width: 1500px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 900;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-download { background-color: #16a085; color: var(--white); }
+        .btn-download:hover { background-color: #0e6655; transform: translateY(-3px); }
+        
+        .btn-print { background-color: var(--secondary); color: var(--white); }
+        .btn-print:hover { background-color: #1a252f; transform: translateY(-3px); }
+
+        .btn-edit { background-color: #e67e22; color: var(--white); }
+        .btn-edit:hover { background-color: #ca6f1e; transform: translateY(-3px); }
+        .btn-edit.active { background-color: #c0392b; }
+
+        .btn-save { background-color: #2980b9; color: var(--white); }
+        .btn-save:hover { background-color: #1f618d; transform: translateY(-3px); }
+
+        .edit-mode td, .edit-mode th {
+            outline: 2px dashed #e67e22;
+            cursor: text;
+            min-width: 30px;
+        }
+        .edit-mode td:focus, .edit-mode th:focus {
+            outline: 3px solid #e67e22;
+            background-color: #fef9e7 !important;
+        }
+        .edit-mode th {
+            outline-color: #3498db;
+        }
+        .edit-mode th:focus {
+            background-color: #1a5276 !important;
+            outline-color: #3498db;
+        }
+        .edit-mode .week-label-cell, .edit-mode .week-label-cell:focus {
+            outline: 2px dashed #555 !important;
+        }
+        .edit-mode .info-card span,
+        .edit-mode .info-card label {
+            outline: 2px dashed #e67e22;
+            cursor: text;
+            display: inline-block;
+            min-width: 50px;
+        }
+        .edit-mode .info-card span:focus,
+        .edit-mode .info-card label:focus {
+            outline: 3px solid #e67e22;
+            background-color: #fef9e7;
+        }
+        .edit-mode h1, .edit-mode h2, .edit-mode h3, .edit-mode p {
+            outline: 2px dashed #9b59b6;
+            cursor: text;
+        }
+        .edit-mode h1:focus, .edit-mode h2:focus, .edit-mode h3:focus, .edit-mode p:focus {
+            outline: 3px solid #9b59b6;
+            background-color: #f5eef8;
+        }
+        .edit-mode .occasion-item,
+        .edit-mode .instructions-list li {
+            outline: 2px dashed #27ae60;
+            cursor: text;
+        }
+        .edit-mode .occasion-item:focus,
+        .edit-mode .instructions-list li:focus {
+            outline: 3px solid #27ae60;
+            background-color: #eafaf1;
+        }
+        .edit-mode .logo-box {
+            outline: 2px dashed #e67e22;
+            cursor: text;
+        }
+        .edit-mode .logo-box:focus {
+            outline: 3px solid #e67e22;
+            background-color: #fef9e7;
+        }
+        .edit-banner {
+            display: none;
+            background: #fff3cd;
+            border: 2px solid #e67e22;
+            border-radius: 10px;
+            padding: 8px 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: #7d3c00;
+            margin-bottom: 10px;
+        }
+        .edit-banner.show { display: block; }
+        .save-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #27ae60;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 900;
+            font-family: 'Cairo', sans-serif;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #16a085;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        #capture-area {
+            width: 1500px;
+            min-height: auto;
+            margin: 0 auto;
+            padding: 20px 30px;
+            background: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 8px double var(--primary);
+        }
+
+        .logo-box {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 8px;
+            white-space: nowrap;
+        }
+
+        .header p {
+            font-size: 24px;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+            background: var(--bg-light);
+            padding: 10px;
+            border-radius: 15px;
+            border-right: 15px solid var(--primary);
+        }
+
+        .info-card label {
+            display: block;
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .info-card span {
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--secondary);
+        }
+
+        .table-container {
+            width: 100%;
+            margin-bottom: 10px;
+            border: 3px solid #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 8px 5px;
+            font-weight: 900;
+            font-size: 18px;
+            border: 2px solid var(--white);
+        }
+
+        .week-label-cell {
+            background-color: #000000 !important;
+            color: var(--white) !important;
+            width: 150px;
+        }
+
+        td {
+            padding: 8px 8px;
+            border: 2px solid #000;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            background: var(--white);
+            color: #000;
+            position: relative;
+        }
+
+        .side-header {
+            background-color: #e8f6f3;
+            color: var(--secondary);
+            font-weight: 900;
+            width: 150px;
+            font-size: 16px;
+        }
+
+        .tag { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important; 
+            color: var(--white) !important; 
+            font-weight: 900; 
+            border: 1px solid var(--primary-dark) !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        .holiday-tag { background-color: #fff4e6 !important; color: #c85a17 !important; font-weight: 900; }
+
+        .new-footer {
+            margin-top: auto;
+            padding: 10px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .occasions-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #000;
+            text-align: center;
+        }
+
+        .occasion-item {
+            white-space: nowrap;
+        }
+
+        .instructions-section {
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .instructions-list li {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+
+        .instructions-list li::before {
+            content: "•";
+            font-size: 35px;
+            color: var(--primary);
+        }
+
+        @media print {
+            .controls, .loading-overlay { display: none; }
+            body { padding: 0; background: white; }
+            #capture-area { width: 100%; height: auto; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loading">
+        <div style="margin-bottom: 10px; font-size: 60px;">🎨</div>
+        <div>جاري معالجة خطة الصفوف الأولية...<br><small>يرجى الانتظار قليلاً لضمان أعلى جودة ممكنة</small></div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <button class="btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ تفعيل التعديل</button>
+            <button class="btn btn-save" id="saveBtn" onclick="saveChanges()" style="display:none;">💾 حفظ التعديلات</button>
+            <button class="btn btn-download" onclick="downloadUltraHD()">📥 تحميل صورة عالية الدقة</button>
+            <button class="btn btn-print" onclick="window.print()">🖨️ طباعة</button>
+        </div>
+        <div class="edit-banner" id="editBanner">✏️ وضع التعديل مفعّل — انقر على أي خلية لتعديلها مباشرة</div>
+
+        <div id="capture-area">
+            <div class="header">
+                <div class="logo-box">🖍️</div>
+                <h1>خطة النشاط الطلابي (الصفوف الأولية) 1447هـ</h1>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card"><label>المعلمة</label><span>لطيفة الحارثي</span></div>
+                <div class="info-card"><label>المديرة</label><span>أمنة المالكي</span></div>
+                <div class="info-card"><label>المدرسة</label><span>الابتدائية الرابعة والستون والملحق بها</span></div>
+                <div class="info-card"><label>العام الدراسي</label><span>1447هـ</span></div>
+            </div>
+
+            <!-- الجدول 1: الأسابيع 1-5 -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="week-label-cell">الأسابيع</th>
+                            <th>الأسبوع 1<br><small>(7/29 - 8/3)</small></th>
+                            <th>الأسبوع 2<br><small>(8/6 - 8/10)</small></th>
+                            <th>الأسبوع 3<br><small>(8/13 - 8/17)</small></th>
+                            <th>الأسبوع 4<br><small>(8/20 - 8/24)</small></th>
+                            <th>الأسبوع 5<br><small>(8/27 - 9/2)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="side-header">المجال</td>
+                            <td class="tag">التهيئة والاستقبال</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">يوم التأسيس</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (1)</td>
+                            <td>التهيئة والاستقبال</td>
+                            <td>أزياء السعودية</td>
+                            <td>الأزياء السعودية</td>
+                            <td>تصاميم تراثية معاصرة</td>
+                            <td>يوم التأسيس</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (2)</td>
+                            <td>التهيئة والاستقبال</td>
+                            <td>أزياء السعودية</td>
+                            <td>الأزياء السعودية</td>
+                            <td>تصاميم تراثية معاصرة</td>
+                            <td>يوم التأسيس</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (3)</td>
+                            <td>التهيئة والاستقبال</td>
+                            <td>أزياء السعودية</td>
+                            <td>أزياء السعودية</td>
+                            <td>تصاميم تراثية معاصرة</td>
+                            <td>يوم التأسيس</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- الجدول 2: الأسابيع 6-10 -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="week-label-cell">الأسابيع</th>
+                            <th>الأسبوع 6<br><small>(9/5)</small></th>
+                            <th>الأسبوع 7<br><small>(9/7 - 9/9)</small></th>
+                            <th>الأسبوع 8<br><small>(9/12 - 9/16)</small></th>
+                            <th>الأسبوع 9<br><small>(10/10 - 10/14)</small></th>
+                            <th>الأسبوع 10<br><small>(10/13 - 10/14)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="side-header">المجال</td>
+                            <td class="holiday-tag">إجازة يوم التأسيس</td>
+                            <td class="tag">الأيام والمناسبات</td>
+                            <td class="tag">الأيام والمناسبات</td>
+                            <td class="tag">الأيام والمناسبات</td>
+                            <td class="tag">الثقافة والفنون</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (1)</td>
+                            <td class="holiday-tag">9/5 - يوم التأسيس</td>
+                            <td>يوم العلم</td>
+                            <td>9/12 - السعودية الخضراء</td>
+                            <td>اليوم العالمي للصحة</td>
+                            <td>تصاميم معاصرة</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (2)</td>
+                            <td class="holiday-tag">9/6 - يوم العلم</td>
+                            <td>يوم العلم</td>
+                            <td>9/13 - السعودية الخضراء</td>
+                            <td>اليوم العالمي للصحة</td>
+                            <td>تصاميم معاصرة</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (3)</td>
+                            <td class="holiday-tag">9/7 - يوم العلم</td>
+                            <td>يوم العلم</td>
+                            <td>9/14 - السعودية الخضراء</td>
+                            <td>اليوم العالمي للصحة</td>
+                            <td>تصاميم معاصرة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- إجازة عيد الفطر -->
+            <div class="table-container" style="background-color: #fff4e6; text-align: center; padding: 15px; border: 3px solid #c85a17; margin-bottom: 10px;">
+                <h3 style="color: #c85a17; font-size: 24px; font-weight: 900;">🌙 إجازة عيد الفطر المبارك</h3>
+                <p style="font-size: 18px; font-weight: 800; color: #000;">من 9/17 إلى 10/9</p>
+            </div>
+
+            <!-- الجدول 3: الأسابيع 11-15 -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="week-label-cell">الأسابيع</th>
+                            <th>الأسبوع 11<br><small>(10/17 - 10/21)</small></th>
+                            <th>الأسبوع 12<br><small>(10/24 - 10/28)</small></th>
+                            <th>الأسبوع 13<br><small>(11/1 - 11/5)</small></th>
+                            <th>الأسبوع 14<br><small>(11/8 - 11/12)</small></th>
+                            <th>الأسبوع 15<br><small>(11/15 - 11/19)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="side-header">المجال</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">العلوم والتقنية</td>
+                            <td class="tag">العلوم والتقنية</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (1)</td>
+                            <td>الفنون المسرحية</td>
+                            <td>الفنون المسرحية</td>
+                            <td>11/1 - الفنون المسرحية</td>
+                            <td>11/8 - تطبيقات STEM</td>
+                            <td>11/15 - تطبيقات STEM</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (2)</td>
+                            <td>الفنون المسرحية</td>
+                            <td>الفنون المسرحية</td>
+                            <td>11/2 - الفنون المسرحية</td>
+                            <td>11/9 - تطبيقات STEM</td>
+                            <td>11/16 - تطبيقات STEM</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (3)</td>
+                            <td>الفنون المسرحية</td>
+                            <td>الفنون المسرحية</td>
+                            <td>11/3 - الفنون المسرحية</td>
+                            <td>11/10 - تطبيقات STEM</td>
+                            <td>11/17 - تطبيقات STEM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- الجدول 4: الأسابيع 16-19 -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="week-label-cell">الأسابيع</th>
+                            <th>الأسبوع 16<br><small>(11/22 - 11/26)</small></th>
+                            <th>الأسبوع 17<br><small>(11/29 - 12/3)</small></th>
+                            <th>الأسبوع 18<br><small>(12/6 - 12/10)</small></th>
+                            <th>الأسبوع 19<br><small>(12/13 - 12/17)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="side-header">المجال</td>
+                            <td class="holiday-tag">إجازة عيد الأضحى</td>
+                            <td class="tag">العلوم والتقنية</td>
+                            <td class="tag">الثقافة والفنون</td>
+                            <td class="tag">الثقافة والفنون</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (1)</td>
+                            <td class="holiday-tag">من 12/5 إلى 12/15</td>
+                            <td>تحدي انترنت الأشياء</td>
+                            <td>حكايات مرئية</td>
+                            <td>حكايات مرئية</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (2)</td>
+                            <td class="holiday-tag">إجازة عيد الأضحى</td>
+                            <td>حكايات مرئية</td>
+                            <td>حكايات مرئية</td>
+                            <td>حكايات مرئية</td>
+                        </tr>
+                        <tr>
+                            <td class="side-header">الحصة (3)</td>
+                            <td class="holiday-tag">إجازة عيد الأضحى</td>
+                            <td>حكايات مرئية</td>
+                            <td>حكايات مرئية</td>
+                            <td>حكايات مرئية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- جدول الأيام والمناسبات -->
+            <div class="table-container" style="margin-top: 20px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="3" style="text-align: center; font-size: 22px; padding: 15px;">الأيام والمناسبات</th>
+                        </tr>
+                        <tr>
+                            <th style="width: 30%;">ملاحظات</th>
+                            <th style="width: 35%;">تاريخ التنفيذ</th>
+                            <th style="width: 35%;">الأيام والمناسبات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1447/8/7</td>
+                            <td>اليوم العالمي للتعليم</td>
+                        </tr>
+                        <tr>
+                            <td>1447/9/5</td>
+                            <td>يوم التأسيس</td>
+                        </tr>
+                        <tr>
+                            <td>1447/9/22</td>
+                            <td>يوم العلم الوطني</td>
+                        </tr>
+                        <tr>
+                            <td>1447/10/8</td>
+                            <td>يوم السعودية الخضراء</td>
+                        </tr>
+                        <tr>
+                            <td>1447/10/19</td>
+                            <td>يوم الصحة العالمي</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="new-footer">
+                <div class="occasions-row">
+                    <div class="occasion-item">🇸🇦 يوم التأسيس</div>
+                    <div class="occasion-item">🚩 يوم العلم</div>
+                    <div class="occasion-item">🌙 عيد الفطر</div>
+                    <div class="occasion-item">🕋 عيد الأضحى</div>
+                    <div class="occasion-item">🌳 السعودية الخضراء</div>
+                </div>
+                <div class="instructions-section">
+                    <ul class="instructions-list">
+                        <li>تم إعداد هذا الجدول بناءً على الخطة الدراسية المعتمدة لعام 1447هـ (الصفوف الأولية).</li>
+                        <li>يتضمن الجدول 3 حصص نشاط أسبوعياً كما هو مطلوب.</li>
+                        <li>البيانات مطابقة لتوزيع مقرر النشاط المعتمد في الصورة المرفقة.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-toast" id="saveToast">✅ تم حفظ التعديلات بنجاح!</div>
+
+    <script>
+        let editMode = false;
+
+        // جميع العناصر القابلة للتعديل في الصفحة كاملة
+        function getAllEditableElements() {
+            const captureArea = document.getElementById('capture-area');
+            return captureArea.querySelectorAll(
+                'td, th, ' +
+                '.info-card span, .info-card label, ' +
+                'h1, h2, h3, p, ' +
+                '.occasion-item, ' +
+                '.instructions-list li, ' +
+                '.header h1, .header p, ' +
+                '.logo-box'
+            );
+        }
+
+        function toggleEdit() {
+            editMode = !editMode;
+            const captureArea = document.getElementById('capture-area');
+            const editBtn = document.getElementById('editBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const banner = document.getElementById('editBanner');
+
+            if (editMode) {
+                captureArea.classList.add('edit-mode');
+                editBtn.textContent = '🔒 إيقاف التعديل';
+                editBtn.classList.add('active');
+                saveBtn.style.display = 'flex';
+                banner.classList.add('show');
+
+                getAllEditableElements().forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.setAttribute('spellcheck', 'false');
+                    el.style.cursor = 'text';
+                });
+            } else {
+                captureArea.classList.remove('edit-mode');
+                editBtn.textContent = '✏️ تفعيل التعديل';
+                editBtn.classList.remove('active');
+                saveBtn.style.display = 'none';
+                banner.classList.remove('show');
+
+                captureArea.querySelectorAll('[contenteditable]').forEach(el => {
+                    el.removeAttribute('contenteditable');
+                    el.style.cursor = '';
+                });
+            }
+        }
+
+        function saveChanges() {
+            const data = {};
+            getAllEditableElements().forEach((el, i) => {
+                data['el_' + i] = el.innerHTML;
+            });
+            try {
+                localStorage.setItem('khatta_edits_v2', JSON.stringify(data));
+            } catch(e) {}
+
+            const toast = document.getElementById('saveToast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+
+        function loadSavedChanges() {
+            try {
+                const saved = localStorage.getItem('khatta_edits_v2');
+                if (!saved) return;
+                const data = JSON.parse(saved);
+                getAllEditableElements().forEach((el, i) => {
+                    if (data['el_' + i] !== undefined) el.innerHTML = data['el_' + i];
+                });
+            } catch(e) {}
+        }
+
+        async function downloadUltraHD() {
+            const wasEditing = editMode;
+            if (wasEditing) toggleEdit();
+
+            const loading = document.getElementById('loading');
+            loading.style.display = 'flex';
+
+            document.querySelector('.controls').style.display = 'none';
+            document.getElementById('editBanner').style.display = 'none';
+
+            try {
+                const captureArea = document.getElementById('capture-area');
+                const canvas = await html2canvas(captureArea, {
+                    scale: 3,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff',
+                    width: 1500,
+                    windowWidth: 1500
+                });
+
+                const link = document.createElement('a');
+                link.download = 'خطة_النشاط_الطلابي_الصفوف_الأولية.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            } catch (error) {
+                alert('حدث خطأ أثناء إنشاء الصورة، يرجى المحاولة مرة أخرى.');
+            } finally {
+                loading.style.display = 'none';
+                document.querySelector('.controls').style.display = 'flex';
+            }
+        }
+
+        window.addEventListener('load', loadSavedChanges);
+    </script>
+</body>
+</html>
